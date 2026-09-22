@@ -14,8 +14,8 @@ kitty	.config/kitty
 foot	.config/foot
 hypr	.config/hypr
 omarchy	.config/omarchy
+agents	.agents/AGENTS.md
 claude	.claude/settings.json
-agents	.agents/skills
 codex	.codex/config.toml
 opencode	.config/opencode/opencode.json
 opencode	.config/opencode/tui.json

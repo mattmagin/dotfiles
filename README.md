@@ -49,10 +49,18 @@ changed).
 | `hypr` | Hyprland config |
 | `omarchy` | Omarchy shell/theme/hook config |
 | `claude` | `~/.claude/settings.json`, `CLAUDE.md` (imports the global `AGENTS.md`) |
-| `agents` | `~/.agents/AGENTS.md` (the global agent instructions) and `~/.agents/skills` (shared skills; `~/.claude/skills` symlinks into it) |
+| `agents` | `~/.agents/AGENTS.md` (the global agent instructions) |
 | `codex` | `~/.codex/config.toml`, `AGENTS.md` (symlink into `agents`) |
 | `pi` | `~/.pi/agent/AGENTS.md` (symlink into `agents`) |
 | `opencode` | `~/.config/opencode/{opencode,tui}.json`, `AGENTS.md` (symlink into `agents`) |
+
+Skills are not a stow package. They live in their own repo,
+<https://git.magin.tech/mmagin/skills>, and `bootstrap.sh` clones it to
+`~/.agents/skills` (and pulls on re-run). Editing a skill is then one commit in
+that repo instead of a commit there plus a pointer commit here. `~/.claude/skills`
+holds per-skill symlinks into it. The `omarchy` and `diagnose-crash` skills are
+symlinks into `/usr/share/omarchy`, owned by Omarchy, so the skills repo ignores
+them and `bootstrap.sh` recreates them.
 
 Agent tooling is cherry-picked on purpose: `~/.claude`, `~/.codex` and
 `~/.config/opencode` also hold credentials, session databases and
