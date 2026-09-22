@@ -1,0 +1,18 @@
+# One stow package per line. `./bootstrap.sh` adopts and stows these.
+bash
+input
+git
+mise
+starship
+nvim
+tmux
+alacritty
+ghostty
+kitty
+foot
+hypr
+omarchy
+claude
+agents
+codex
+opencode

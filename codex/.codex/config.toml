@@ -1,0 +1,18 @@
+service_tier = "fast"
+[projects."/home/mmagin/code/homelab/infra"]
+trust_level = "trusted"
+
+[projects."/home/mmagin/code/homelab/localtuya"]
+trust_level = "trusted"
+
+[projects."/home/mmagin"]
+trust_level = "trusted"
+
+[projects."/home/mmagin/code/homelab"]
+trust_level = "trusted"
+
+[projects."/home/mmagin/code/tuxedo"]
+trust_level = "trusted"
+
+[tui.model_availability_nux]
+gpt-6-astra = 1

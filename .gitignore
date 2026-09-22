@@ -1,0 +1,11 @@
+# Never commit secrets or machine state
+.claude/.credentials.json
+.codex/auth.json
+**/*.sqlite
+**/*.sqlite-*
+**/history.jsonl
+**/node_modules/
+**/.DS_Store
+
+# Machine state: omarchy regenerates this symlink on every theme switch
+nvim/.config/nvim/lua/plugins/theme.lua
