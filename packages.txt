@@ -16,3 +16,4 @@ claude
 agents
 codex
 opencode
+pi

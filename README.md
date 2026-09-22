@@ -51,6 +51,7 @@ changed).
 | `claude` | `~/.claude/settings.json`, `CLAUDE.md` (imports the global `AGENTS.md`) |
 | `agents` | `~/.agents/AGENTS.md` (the global agent instructions) and `~/.agents/skills` (shared skills; `~/.claude/skills` symlinks into it) |
 | `codex` | `~/.codex/config.toml`, `AGENTS.md` (symlink into `agents`) |
+| `pi` | `~/.pi/agent/AGENTS.md` (symlink into `agents`) |
 | `opencode` | `~/.config/opencode/{opencode,tui}.json`, `AGENTS.md` (symlink into `agents`) |
 
 Agent tooling is cherry-picked on purpose: `~/.claude`, `~/.codex` and

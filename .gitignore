@@ -1,6 +1,7 @@
 # Never commit secrets or machine state
 .claude/.credentials.json
 .codex/auth.json
+.pi/agent/auth.json
 **/*.sqlite
 **/*.sqlite-*
 **/history.jsonl
