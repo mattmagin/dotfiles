@@ -57,7 +57,16 @@
           "id": "omarchy.monitor"
         },
         {
-          "id": "omarchy.power"
+          "id": "cpu-ram",
+          "type": "command",
+          "exec": "~/.config/omarchy/bar/scripts/cpu-ram",
+          "interval": 5,
+          "tooltip": "System load",
+          "onClick": "omarchy launch or focus tui btop"
+        },
+        {
+          "id": "omarchy.power",
+          "showPercentage": true
         }
       ]
     }
