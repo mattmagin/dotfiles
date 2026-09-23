@@ -1,4 +1,4 @@
-service_tier = "fast"
+service_tier = "default"
 [projects."/home/mmagin/code/homelab/infra"]
 trust_level = "trusted"
 
@@ -15,4 +15,4 @@ trust_level = "trusted"
 trust_level = "trusted"
 
 [tui.model_availability_nux]
-gpt-6-astra = 1
+gpt-6-astra = 3
