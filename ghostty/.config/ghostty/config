@@ -6,6 +6,9 @@ font-family = "JetBrainsMono Nerd Font"
 font-style = Regular
 font-size = 9
 
+# Startup
+command = /usr/bin/herdr
+
 # Window
 window-theme = ghostty
 window-padding-x = 14
