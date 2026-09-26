@@ -44,13 +44,52 @@ function M.setup()
     Snacks.picker.commands()
   end, "Command palette")
 
-  -- Search across the project. A visual selection seeds the query.
+  -- Find in the current file. This shadows <C-f>, which scrolls a page
+  -- forward; <PageDown> still does that. <esc> clears the highlight, as it
+  -- already did. The mapping is not silent, or the / prompt would not show.
+  map("n", "<C-f>", "/", "Find in file", { silent = false })
+
+  -- From a selection, search for the selected text, the way VSCode seeds its
+  -- find box. \V is very-nomagic, so punctuation in the selection is literal.
+  map("x", "<C-f>", function()
+    local saved = vim.fn.getreg("v")
+    vim.cmd([[noautocmd normal! "vy]])
+    local text = vim.fn.getreg("v")
+    vim.fn.setreg("v", saved)
+    if type(text) ~= "string" or text == "" then
+      return
+    end
+    text = text:gsub("\n.*", "")
+    vim.fn.setreg("/", "\\V" .. vim.fn.escape(text, "\\/"))
+    vim.o.hlsearch = true
+    pcall(vim.cmd, "normal! n")
+  end, "Find selection in file")
+
+  map("n", "<F3>", "n", "Next match", { remap = true })
+  map("n", "<S-F3>", "N", "Previous match", { remap = true })
+
+  -- Find across the project, in a sidebar. grug-far is a find-and-replace
+  -- panel rather than a picker: results stay on screen grouped by file, and
+  -- editing the replace line rewrites them. That is VSCode's search view.
+  local function find_in_files(from_selection)
+    local grug = require("grug-far")
+    local opts = {
+      transient = true,
+      staticTitle = "Find in Files",
+      windowCreationCommand = "topleft 60vsplit",
+    }
+    if from_selection then
+      return grug.with_visual_selection(opts)
+    end
+    return grug.open(opts)
+  end
+
   map("n", "<C-S-f>", function()
-    Snacks.picker.grep()
-  end, "Search in files")
-  map("v", "<C-S-f>", function()
-    Snacks.picker.grep_word()
-  end, "Search selection in files")
+    find_in_files(false)
+  end, "Find in files")
+  map("x", "<C-S-f>", function()
+    find_in_files(true)
+  end, "Find selection in files")
 
   -- Toggle the sidebar. This shadows <C-b>, which scrolls a page back.
   map("n", "<C-b>", "<cmd>Neotree toggle<cr>", "Toggle file tree")
