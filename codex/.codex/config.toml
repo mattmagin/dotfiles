@@ -14,5 +14,8 @@ trust_level = "trusted"
 [projects."/home/mmagin/code/tuxedo"]
 trust_level = "trusted"
 
+[projects."/home/mmagin/code/OpenSprinkler-Firmware"]
+trust_level = "trusted"
+
 [tui.model_availability_nux]
-gpt-6-astra = 3
+gpt-6-astra = 4
