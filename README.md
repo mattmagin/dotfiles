@@ -36,8 +36,17 @@ Run:
 ~/code/dotfiles/scripts/bootstrap.sh
 ```
 
-The script checks Docker user access and warns if mise files were made root-owned.
-Do not run `sudo mise ...`; fix Docker group access instead.
+The script fixes machine state that nothing else reports:
+
+- **Mason tools without the execute bit.** Mason sometimes unpacks a formatter
+  or language server as a plain file. Neovim says nothing — conform.nvim drops
+  the formatter and format-on-save quietly falls back to the language server,
+  so Lua gets formatted by `lua_ls` instead of stylua, ignoring `stylua.toml`.
+  The script adds the bit back.
+- **Docker user access**, and a warning if mise files were made root-owned.
+  Do not run `sudo mise ...`; fix Docker group access instead.
+
+It is safe to re-run and needs no password.
 
 ## Adding config to the repo
 
