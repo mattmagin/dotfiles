@@ -20,3 +20,4 @@ codex	.codex/config.toml
 opencode	.config/opencode/opencode.json
 opencode	.config/opencode/tui.json
 pi	.pi/agent/AGENTS.md
+herdr	.config/herdr/config.toml

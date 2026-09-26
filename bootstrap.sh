@@ -33,3 +33,28 @@ for skill in omarchy diagnose-crash; do
     ln -sfn "$src" "$skills_dir/$skill"
   fi
 done
+
+# keyd remaps Caps Lock to F13, which herdr binds as its prefix. Its config
+# lives under /etc, where stow cannot reach, so install it from system/ here.
+# This is the only part of bootstrap that needs root, and it asks only when
+# something is actually out of date.
+keyd_src="system/etc/keyd/default.conf"
+keyd_dest="/etc/keyd/default.conf"
+
+if ! command -v keyd >/dev/null; then
+  echo "Installing keyd (Caps Lock -> F13, the herdr prefix)"
+  sudo pacman -S --needed --noconfirm keyd
+fi
+
+if ! cmp -s "$keyd_src" "$keyd_dest"; then
+  echo "Installing $keyd_dest"
+  sudo install -D -o root -g root -m 644 "$keyd_src" "$keyd_dest"
+  # A running daemon keeps the old map until it reloads.
+  if systemctl is-active --quiet keyd; then
+    sudo systemctl restart keyd
+  fi
+fi
+
+if ! systemctl is-enabled --quiet keyd; then
+  sudo systemctl enable --now keyd
+fi

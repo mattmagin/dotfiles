@@ -15,5 +15,6 @@ omarchy
 claude
 agents
 codex
+herdr
 opencode
 pi

@@ -4,6 +4,10 @@ Dotfiles managed with GNU stow. Each top-level directory is a stow package, and
 the paths inside it mirror `$HOME`. See `README.md` for the layout, the package
 table, and the commands.
 
+`scripts/` and `system/` are the exceptions. They are not stow packages, so keep
+them out of `packages.txt`. `system/` mirrors `/`, and `bootstrap.sh` installs
+its files with `sudo`.
+
 ## Skills live in another repo
 
 Skills are not in this repo. They live in

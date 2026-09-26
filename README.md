@@ -20,7 +20,8 @@ cd ~/code/dotfiles
 
 `bootstrap.sh` stows every package listed in `packages.txt`. It uses
 `stow --restow`, so it is safe to re-run after pulling — new files get linked and
-removed ones get unlinked.
+removed ones get unlinked. It also installs the `system/` files, which asks for
+a password the first time (see *Files outside `$HOME`* below).
 
 Stow refuses to clobber a real file that already exists in `$HOME`. On a machine
 that already has config in place, either delete the conflicting file first or run
@@ -62,6 +63,7 @@ Do not run `sudo mise ...`; fix Docker group access instead.
 | `claude` | `~/.claude/settings.json`, `CLAUDE.md` (imports the global `AGENTS.md`) |
 | `agents` | `~/.agents/AGENTS.md` (the global agent instructions) |
 | `codex` | `~/.codex/config.toml`, `AGENTS.md` (symlink into `agents`) |
+| `herdr` | `~/.config/herdr/config.toml` (the rest of that directory is sockets and logs) |
 | `pi` | `~/.pi/agent/AGENTS.md` (symlink into `agents`) |
 | `opencode` | `~/.config/opencode/{opencode,tui}.json`, `AGENTS.md` (symlink into `agents`) |
 
@@ -72,6 +74,22 @@ that repo instead of a commit there plus a pointer commit here. `~/.claude/skill
 holds per-skill symlinks into it. The `omarchy` and `diagnose-crash` skills are
 symlinks into `/usr/share/omarchy`, owned by Omarchy, so the skills repo ignores
 them and `bootstrap.sh` recreates them.
+
+## Files outside `$HOME`
+
+Stow only writes under `$HOME`, so anything under `/etc` lives in `system/`,
+which mirrors `/` and is **not** a stow package. Keep it out of `packages.txt`.
+`bootstrap.sh` installs these with `sudo`, and only when the installed copy
+differs, so a re-run on an up-to-date machine asks for nothing.
+
+| Path | Purpose |
+| --- | --- |
+| `system/etc/keyd/default.conf` | Remaps Caps Lock to F13, which herdr binds as its prefix |
+
+`bootstrap.sh` also installs the `keyd` package and enables its service if they
+are missing. Caps Lock is remapped at the evdev layer because a terminal program
+never receives Caps Lock itself. Hyprland's `shift:both_capslock_cancel` keeps
+Caps Lock reachable with both Shift keys together.
 
 Agent tooling is cherry-picked on purpose: `~/.claude`, `~/.codex` and
 `~/.config/opencode` also hold credentials, session databases and
