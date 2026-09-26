@@ -3,6 +3,14 @@ return {
   {
     "nvim-neo-tree/neo-tree.nvim",
     opts = {
+      -- Match the <C-n> new-file key from lua/config/vscode_keys.lua. In the
+      -- tree the new file lands next to the node under the cursor, which is
+      -- what the same key does in VSCode's explorer.
+      window = {
+        mappings = {
+          ["<C-n>"] = "add",
+        },
+      },
       filesystem = {
         filtered_items = {
           hide_dotfiles = false, -- dotfiles render like any other file

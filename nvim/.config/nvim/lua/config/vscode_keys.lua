@@ -19,6 +19,26 @@ function M.setup()
     Snacks.picker.files()
   end, "Go to file")
 
+  -- New file. VSCode opens an untitled buffer and asks for the name when you
+  -- save; a terminal has no save dialog, so ask up front. Missing parent
+  -- directories are created. Insert mode is left alone, so <C-n> keeps
+  -- walking down the completion menu.
+  map({ "n", "v" }, "<C-n>", function()
+    local dir = vim.fn.expand("%:p:h")
+    if dir == "" or vim.bo.buftype ~= "" then
+      dir = assert(vim.uv.cwd())
+    end
+    vim.ui.input({ prompt = "New file: ", default = "", completion = "file" }, function(name)
+      if not name or name:match("^%s*$") then
+        return
+      end
+      local path = vim.fs.normalize(vim.fs.joinpath(dir, vim.trim(name)))
+      vim.fn.mkdir(vim.fs.dirname(path), "p")
+      vim.cmd.edit(vim.fn.fnameescape(path))
+      vim.cmd.write()
+    end)
+  end, "New file")
+
   -- Command palette.
   map({ "n", "i", "v" }, "<C-S-p>", function()
     Snacks.picker.commands()
