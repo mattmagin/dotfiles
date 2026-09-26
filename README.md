@@ -27,6 +27,17 @@ that already has config in place, either delete the conflicting file first or ru
 `stow --adopt <pkg>` to pull it into the repo (then `git diff` to see what it
 changed).
 
+## Bootstrap checks
+
+Run:
+
+```sh
+~/code/dotfiles/scripts/bootstrap.sh
+```
+
+The script checks Docker user access and warns if mise files were made root-owned.
+Do not run `sudo mise ...`; fix Docker group access instead.
+
 ## Adding config to the repo
 
 1. Add a `package<TAB>path-under-$HOME` line to `manifest.txt`.
