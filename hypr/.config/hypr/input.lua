@@ -1,6 +1,16 @@
 -- Keep only your personal input overrides here. Uncommented settings below
 -- replace Omarchy's defaults.
 
+-- Caps Lock is the herdr prefix. keyd remaps it to F13 at the evdev layer
+-- (/etc/keyd/default.conf), because a terminal program never sees Caps Lock
+-- itself. That leaves Omarchy's compose:caps with nothing to bind, so drop it.
+-- Both Shift keys together still toggle Caps Lock; one Shift releases it.
+hl.config({
+  input = {
+    kb_options = "shift:both_capslock_cancel",
+  },
+})
+
 -- Keyboard layout and options.
 -- See https://wiki.hypr.land/Configuring/Basics/Variables/#input
 -- hl.config({
