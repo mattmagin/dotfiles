@@ -1,4 +1,7 @@
 service_tier = "default"
+approvals_reviewer = "auto_review"
+model = "gpt-6-sol"
+model_reasoning_effort = "medium"
 [projects."/home/mmagin/code/homelab/infra"]
 trust_level = "trusted"
 
@@ -17,5 +20,25 @@ trust_level = "trusted"
 [projects."/home/mmagin/code/OpenSprinkler-Firmware"]
 trust_level = "trusted"
 
+[projects."/home/mmagin/code/dashboard"]
+trust_level = "trusted"
+
+[projects."/home/mmagin/code/etcher"]
+trust_level = "trusted"
+
+[projects."/home/mmagin/code/homelab/terraform-provider-unifi"]
+trust_level = "trusted"
+
+[projects."/home/mmagin/code/dotfiles"]
+trust_level = "trusted"
+
 [tui.model_availability_nux]
 gpt-6-astra = 4
+
+[hooks.state]
+
+[hooks.state."/home/mmagin/code/dashboard/.codex/hooks.json:post_tool_use:0:0"]
+trusted_hash = "sha256:4c61e756cf621ffbdfdf58d0301b0bbc8ebf994f36b89f57289a8e3c78da274d"
+
+[hooks.state."/home/mmagin/code/dashboard/.codex/hooks.json:stop:0:0"]
+trusted_hash = "sha256:5a57d1add18e32814c688fd811880183e2cdab863907be6bc8843ac60f917527"

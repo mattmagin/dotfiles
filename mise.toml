@@ -1,0 +1,44 @@
+# Shared Arch and Apple Silicon macOS dotfiles.
+[bootstrap.packages]
+# Command-line tools available on both machines.
+"pacman:neovim" = { os = "linux" }
+"brew:neovim" = { os = "macos" }
+"pacman:starship" = { os = "linux" }
+"brew:starship" = { os = "macos" }
+"pacman:ripgrep" = { os = "linux" }
+"brew:ripgrep" = { os = "macos" }
+"pacman:fd" = { os = "linux" }
+"brew:fd" = { os = "macos" }
+"pacman:fzf" = { os = "linux" }
+"brew:fzf" = { os = "macos" }
+"pacman:jq" = { os = "linux" }
+"brew:jq" = { os = "macos" }
+"pacman:lazygit" = { os = "linux" }
+"brew:lazygit" = { os = "macos" }
+"pacman:lazydocker" = { os = "linux" }
+"brew:lazydocker" = { os = "macos" }
+
+# Desktop apps shared by purpose, with each OS's package name.
+"pacman:ghostty" = { os = "linux" }
+"brew-cask:ghostty" = { os = "macos" }
+"pacman:obsidian" = { os = "linux" }
+"brew-cask:obsidian" = { os = "macos" }
+"pacman:localsend" = { os = "linux" }
+"brew-cask:localsend" = { os = "macos" }
+"aur:yubico-authenticator-bin" = { os = "linux" }
+"brew-cask:yubico-authenticator" = { os = "macos" }
+"aur:zen-browser-bin" = { os = "linux" }
+"brew-cask:zen" = { os = "macos" }
+
+[dotfiles]
+"~/.config/mise" = { source = "mise/.config/mise", mode = "symlink" }
+"~/.config/starship.toml" = { source = "starship/.config/starship.toml", mode = "symlink" }
+"~/.config/nvim" = { source = "nvim/.config/nvim", mode = "symlink" }
+"~/.claude/settings.json" = { source = "claude/.claude/settings.json", mode = "symlink" }
+"~/.claude/CLAUDE.md" = { source = "claude/.claude/CLAUDE.md", mode = "symlink" }
+"~/.agents/AGENTS.md" = { source = "agents/.agents/AGENTS.md", mode = "symlink" }
+"~/.pi/agent/AGENTS.md" = { source = "pi/.pi/agent/AGENTS.md", mode = "symlink" }
+
+[tasks.bootstrap]
+description = "Install tools, update skills, and set up Linux keyd"
+run = "./bootstrap.sh"

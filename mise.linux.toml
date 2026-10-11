@@ -1,0 +1,15 @@
+# Omarchy and machine-specific configuration.
+[bootstrap.packages]
+"pacman:keyd" = { os = "linux" }
+
+[dotfiles]
+"~/.bashrc" = { source = "bash/.bashrc", mode = "symlink" }
+"~/.bash_profile" = { source = "bash/.bash_profile", mode = "symlink" }
+"~/.XCompose" = { source = "input/.XCompose", mode = "symlink" }
+"~/.config/git" = { source = "git/.config/git", mode = "symlink" }
+"~/.config/ghostty" = { source = "ghostty/.config/ghostty", mode = "symlink" }
+"~/.config/hypr" = { source = "hypr/.config/hypr", mode = "symlink" }
+"~/.config/omarchy" = { source = "omarchy/.config/omarchy", mode = "symlink" }
+"~/.codex/config.toml" = { source = "codex/.codex/config.toml", mode = "symlink" }
+"~/.codex/AGENTS.md" = { source = "codex/.codex/AGENTS.md", mode = "symlink" }
+"~/.config/herdr/config.toml" = { source = "herdr/.config/herdr/config.toml", mode = "symlink" }

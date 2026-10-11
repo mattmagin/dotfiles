@@ -1,0 +1,6 @@
+# Apple Silicon macOS packages and links go here.
+[bootstrap.packages]
+"brew-cask:raycast" = "latest"
+"brew-cask:docker-desktop" = "latest"
+
+[dotfiles]
